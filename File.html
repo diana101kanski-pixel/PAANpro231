@@ -1,0 +1,940 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">  
+  <title>PAAN · Global Real Estate Access for Serious Investors</title>  
+  <meta name="description" content="PAAN connects diaspora and international investors with verified real estate opportunities across Africa, Europe, and the Middle East.">  
+    
+  <!-- Premium typography -->  
+  <link rel="preconnect" href="https://fonts.googleapis.com">  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">  
+    
+  <style>  
+    /* ---------- CSS RESET & VARIABLES ---------- */  
+    * { margin: 0; padding: 0; box-sizing: border-box; }  
+    :root {  
+      --navy: #0A1A2F;  
+      --navy-light: #122B4A;  
+      --gold: #C6A43F;  
+      --gold-light: rgba(198, 164, 63, 0.08);  
+      --gold-border: rgba(198, 164, 63, 0.2);  
+      --white: #FFFFFF;  
+      --pearl: #F8F9FC;  
+      --text-muted: #4A5A6E;  
+      --shadow-sm: 0 8px 20px -8px rgba(10, 26, 47, 0.06);  
+      --shadow-md: 0 16px 32px -12px rgba(10, 26, 47, 0.08);  
+      --shadow-glow: 0 20px 40px -12px rgba(198, 164, 63, 0.12);  
+      --transition: all 0.25s ease;  
+      --border-radius: 14px;  
+    }  
+  
+    body {  
+      font-family: 'Inter', sans-serif;  
+      background-color: var(--white);  
+      color: var(--navy);  
+      line-height: 1.6;  
+      -webkit-font-smoothing: antialiased;  
+    }  
+  
+    h1, h2, h3, h4, .serif {  
+      font-family: 'Cormorant Garamond', serif;  
+      font-weight: 700;  
+      letter-spacing: -0.02em;  
+    }  
+  
+    h2 { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; }  
+    h3 { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 700; }  
+  
+    .container {  
+      max-width: 1280px;  
+      margin: 0 auto;  
+      padding: 0 24px;  
+    }  
+  
+    /* ---------- UTILITY CLASSES ---------- */  
+    .btn-gold {  
+      background: var(--gold);  
+      color: var(--navy) !important;  
+      padding: 10px 22px !important;  
+      border-radius: 40px;  
+      font-weight: 700;  
+      letter-spacing: 0.8px;  
+      border: none;  
+      box-shadow: 0 4px 10px rgba(198, 164, 63, 0.15);  
+      transition: var(--transition);  
+      text-transform: none !important;  
+      font-size: 0.85rem !important;  
+      border: 1px solid var(--gold);  
+      cursor: pointer;  
+      text-decoration: none;  
+      display: inline-block;  
+    }  
+  
+    .btn-gold:hover {  
+      background: var(--navy);  
+      color: var(--gold) !important;  
+      box-shadow: var(--shadow-glow);  
+      transform: translateY(-2px);  
+    }  
+  
+    .btn-outline {  
+      background: transparent;  
+      border: 1.5px solid var(--gold);  
+      color: var(--navy);  
+      padding: 12px 28px;  
+      border-radius: 40px;  
+      font-weight: 700;  
+      transition: var(--transition);  
+      text-decoration: none;  
+      display: inline-block;  
+      font-size: 0.9rem;  
+    }  
+  
+    .btn-outline:hover {  
+      background: var(--gold);  
+      color: var(--navy);  
+      box-shadow: var(--shadow-glow);  
+    }  
+  
+    /* ---------- HEADER & NAVIGATION (with hamburger) ---------- */  
+    .navbar {  
+      display: flex;  
+      align-items: center;  
+      justify-content: space-between;  
+      padding: 12px 32px;  
+      background: var(--white);  
+      border-bottom: 1px solid rgba(10,26,47,0.04);  
+      position: sticky;  
+      top: 0;  
+      z-index: 100;  
+      min-height: 76px;  
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);  
+    }  
+  
+    .logo-area {  
+      display: flex;  
+      align-items: center;  
+      gap: 14px;  
+    }  
+  
+    .logo-svg {  
+      width: 48px;  
+      height: 48px;  
+      flex-shrink: 0;  
+    }  
+  
+    .logo-text { display: flex; flex-direction: column; }  
+    .logo-wordmark {  
+      font-family: 'Cormorant Garamond', serif;  
+      font-weight: 800;  
+      font-size: 2rem;  
+      letter-spacing: 6px;  
+      color: var(--navy);  
+      line-height: 1;  
+    }  
+    .logo-tagline {  
+      font-size: 0.55rem;  
+      font-weight: 700;  
+      letter-spacing: 2.5px;  
+      color: var(--gold);  
+      text-transform: uppercase;  
+      margin-top: 2px;  
+    }  
+  
+    /* Desktop navigation */  
+    .nav-links {  
+      display: flex;  
+      gap: 36px;  
+      align-items: center;  
+    }  
+  
+    .nav-links a {  
+      text-decoration: none;  
+      font-weight: 600;  
+      font-size: 0.85rem;  
+      color: var(--navy);  
+      text-transform: uppercase;  
+      letter-spacing: 1.5px;  
+      transition: var(--transition);  
+      border-bottom: 2px solid transparent;  
+      padding-bottom: 6px;  
+    }  
+  
+    .nav-links a:hover {  
+      color: var(--gold);  
+      border-bottom-color: var(--gold);  
+    }  
+  
+    /* Hamburger menu button (hidden on desktop) */  
+    .menu-toggle {  
+      display: none;  
+      background: none;  
+      border: none;  
+      font-size: 1.8rem;  
+      color: var(--navy);  
+      cursor: pointer;  
+      padding: 8px;  
+    }  
+  
+    /* Mobile menu overlay */  
+    .mobile-menu {  
+      display: none;  
+      position: fixed;  
+      top: 76px;  
+      left: 0;  
+      width: 100%;  
+      background: var(--white);  
+      padding: 24px;  
+      box-shadow: var(--shadow-md);  
+      z-index: 99;  
+      flex-direction: column;  
+      gap: 20px;  
+      border-bottom: 2px solid var(--gold);  
+    }  
+  
+    .mobile-menu a {  
+      text-decoration: none;  
+      font-weight: 600;  
+      font-size: 1rem;  
+      color: var(--navy);  
+      text-transform: uppercase;  
+      letter-spacing: 2px;  
+      padding: 8px 0;  
+      border-bottom: 1px solid var(--gold-border);  
+    }  
+  
+    /* ---------- HERO ---------- */  
+    .hero {  
+      background: linear-gradient(145deg, #0E1F35 0%, var(--navy) 100%);  
+      padding: 80px 0 90px;  
+      color: white;  
+      border-bottom: 4px solid var(--gold);  
+    }  
+  
+    .hero-content { max-width: 800px; }  
+    .hero h1 { font-size: clamp(2.8rem, 8vw, 4.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 24px; }  
+    .hero .gold-accent { color: var(--gold); }  
+    .hero-sub { font-size: 1.2rem; font-weight: 400; margin-bottom: 36px; opacity: 0.95; }  
+    .hero-tagline { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 5px; color: var(--gold); margin-bottom: 16px; font-weight: 600; }  
+  
+    /* Activity signals */  
+    .activity-bar {  
+      background: var(--pearl);  
+      border-radius: 50px;  
+      padding: 12px 28px;  
+      display: inline-flex;  
+      align-items: center;  
+      gap: 24px;  
+      flex-wrap: wrap;  
+      margin: 20px 0;  
+    }  
+    .activity-item {  
+      display: flex;  
+      align-items: center;  
+      gap: 10px;  
+      font-size: 0.9rem;  
+      color: var(--navy);  
+      font-weight: 600;  
+    }  
+    .pulse {  
+      width: 10px; height: 10px;  
+      background: var(--gold);  
+      border-radius: 50%;  
+      box-shadow: 0 0 0 0 rgba(198, 164, 63, 0.5);  
+      animation: pulse 2s infinite;  
+    }  
+    @keyframes pulse {  
+      0% { box-shadow: 0 0 0 0 rgba(198, 164, 63, 0.5); }  
+      70% { box-shadow: 0 0 0 8px rgba(198, 164, 63, 0); }  
+      100% { box-shadow: 0 0 0 0 rgba(198, 164, 63, 0); }  
+    }  
+  
+    /* ---------- SECTIONS ---------- */  
+    section { padding: 80px 0; }  
+    .section-tag {  
+      color: var(--gold);  
+      text-transform: uppercase;  
+      letter-spacing: 4px;  
+      font-weight: 700;  
+      margin-bottom: 16px;  
+      font-size: 0.8rem;  
+    }  
+    .section-title { margin-bottom: 24px; color: var(--navy); line-height: 1.2; }  
+  
+    /* Qualification Form */  
+    .qualify-card {  
+      background: var(--white);  
+      border-radius: var(--border-radius);  
+      padding: 36px 32px;  
+      box-shadow: var(--shadow-md);  
+      border: 1px solid rgba(0,0,0,0.02);  
+    }  
+    .form-grid {  
+      display: grid;  
+      grid-template-columns: repeat(2, 1fr);  
+      gap: 20px 24px;  
+    }  
+    .form-group { display: flex; flex-direction: column; }  
+    .form-group label {  
+      font-size: 0.8rem;  
+      font-weight: 700;  
+      text-transform: uppercase;  
+      letter-spacing: 1px;  
+      margin-bottom: 8px;  
+      color: var(--navy);  
+    }  
+    .form-group input, .form-group select {  
+      padding: 14px 16px;  
+      border: 1px solid #ddd;  
+      border-radius: 40px;  
+      font-family: 'Inter', sans-serif;  
+      background: var(--white);  
+      outline: none;  
+      transition: var(--transition);  
+      font-weight: 500;  
+    }  
+    .form-group input:focus, .form-group select:focus {  
+      border-color: var(--gold);  
+      box-shadow: 0 0 0 3px var(--gold-light);  
+    }  
+  
+    /* Trust grid */  
+    .trust-grid {  
+      display: grid;  
+      grid-template-columns: repeat(3, 1fr);  
+      gap: 32px;  
+      margin-top: 32px;  
+    }  
+    .trust-item-card {  
+      background: var(--pearl);  
+      padding: 32px 24px;  
+      border-radius: var(--border-radius);  
+      border-left: 4px solid var(--gold);  
+    }  
+    .trust-icon { font-size: 2.2rem; color: var(--gold); margin-bottom: 20px; }  
+    .trust-item-card h3 { font-size: 1.6rem; margin-bottom: 12px; }  
+  
+    /* Testimonials / social proof */  
+    .testimonial-bar {  
+      background: var(--navy);  
+      border-radius: 60px;  
+      padding: 20px 32px;  
+      color: white;  
+      display: flex;  
+      align-items: center;  
+      justify-content: space-between;  
+      flex-wrap: wrap;  
+      margin: 40px 0 0;  
+    }  
+    .testimonial-text { font-style: italic; font-weight: 500; }  
+    .testimonial-author { font-weight: 700; color: var(--gold); }  
+  
+    /* Listings */  
+    .listing-grid {  
+      display: grid;  
+      grid-template-columns: repeat(2, 1fr);  
+      gap: 28px;  
+    }  
+    .listing-card {  
+      background: var(--white);  
+      border-radius: var(--border-radius);  
+      overflow: hidden;  
+      box-shadow: var(--shadow-sm);  
+      border: 1px solid rgba(0,0,0,0.02);  
+      transition: var(--transition);  
+    }  
+    .listing-card:hover { box-shadow: var(--shadow-md); }  
+    .listing-img {  
+      height: 200px;  
+      background-size: cover;  
+      background-position: center;  
+      border-bottom: 3px solid var(--gold);  
+    }  
+    .listing-details { padding: 24px; }  
+    .listing-title { font-size: 2rem; margin-bottom: 8px; font-weight: 700; }  
+    .metrics-row {  
+      display: flex;  
+      flex-wrap: wrap;  
+      gap: 16px 24px;  
+      margin: 18px 0;  
+    }  
+    .metric { display: flex; flex-direction: column; }  
+    .metric-label {  
+      font-size: 0.75rem;  
+      text-transform: uppercase;  
+      color: var(--text-muted);  
+      font-weight: 600;  
+    }  
+    .metric-value { font-weight: 800; color: var(--navy); font-size: 1.1rem; }  
+    .risk-badge {  
+      display: inline-block;  
+      padding: 6px 14px;  
+      border-radius: 30px;  
+      font-size: 0.75rem;  
+      font-weight: 700;  
+      background: var(--gold-light);  
+      color: var(--navy);  
+    }  
+    .disclaimer {  
+      font-size: 0.75rem;  
+      color: var(--text-muted);  
+      margin-top: 24px;  
+      border-top: 1px solid var(--gold-border);  
+      padding-top: 16px;  
+      font-weight: 500;  
+    }  
+  
+    /* Monetization cards */  
+    .monetize-grid {  
+      display: grid;  
+      grid-template-columns: repeat(3, 1fr);  
+      gap: 28px;  
+    }  
+    .monetize-card {  
+      background: var(--white);  
+      border-radius: var(--border-radius);  
+      padding: 32px;  
+      box-shadow: var(--shadow-sm);  
+      border: 1px solid #eee;  
+    }  
+  
+    /* Blog grid */  
+    .blog-grid {  
+      display: grid;  
+      grid-template-columns: repeat(3, 1fr);  
+      gap: 28px;  
+    }  
+    .blog-card {  
+      background: var(--white);  
+      border-radius: var(--border-radius);  
+      overflow: hidden;  
+      box-shadow: var(--shadow-sm);  
+    }  
+    .blog-img { height: 180px; background-size: cover; }  
+    .blog-content { padding: 24px; }  
+    .blog-content h3 { font-size: 1.5rem; margin: 8px 0 12px; }  
+    .journal-tag {  
+      color: var(--gold);  
+      font-weight: 700;  
+      letter-spacing: 2px;  
+      font-size: 0.7rem;  
+    }  
+  
+    /* Footer */  
+    .footer {  
+      background: var(--navy);  
+      color: rgba(255,255,255,0.8);  
+      padding: 48px 0 32px;  
+      border-top: 4px solid var(--gold);  
+    }  
+    .footer-grid {  
+      display: grid;  
+      grid-template-columns: 2fr 1fr 1fr;  
+      gap: 40px;  
+    }  
+    .footer a { color: white; text-decoration: none; font-weight: 500; }  
+  
+    /* Modals */  
+    .modal {  
+      display: none;  
+      position: fixed;  
+      top: 0; left: 0; width: 100%; height: 100%;  
+      background: rgba(10,26,47,0.7);  
+      backdrop-filter: blur(4px);  
+      z-index: 1000;  
+      align-items: center;  
+      justify-content: center;  
+      padding: 16px;  
+    }  
+    .modal-card {  
+      background: white;  
+      max-width: 460px;  
+      padding: 40px;  
+      border-radius: var(--border-radius);  
+      box-shadow: var(--shadow-glow);  
+      position: relative;  
+      text-align: center;  
+      width: 100%;  
+    }  
+    .modal-close {  
+      position: absolute;  
+      top: 20px; right: 24px;  
+      font-size: 1.5rem;  
+      cursor: pointer;  
+      color: var(--navy);  
+      background: none;  
+      border: none;  
+    }  
+  
+    /* ---------- RESPONSIVE (mobile-first adjustments) ---------- */  
+    @media (max-width: 800px) {  
+      .navbar { padding: 12px 20px; }  
+      .nav-links { display: none; }  
+      .menu-toggle { display: block; }  
+      .mobile-menu.active { display: flex; }  
+  
+      .form-grid,  
+      .trust-grid,  
+      .listing-grid,  
+      .blog-grid,  
+      .monetize-grid,  
+      .footer-grid {  
+        grid-template-columns: 1fr;  
+      }  
+  
+      .hero { padding: 60px 0; }  
+      .activity-bar { border-radius: 30px; padding: 16px 20px; }  
+      .testimonial-bar { border-radius: 30px; flex-direction: column; text-align: center; gap: 16px; }  
+      section { padding: 60px 0; }  
+      .container { padding: 0 20px; }  
+    }  
+  
+    /* Smooth scroll padding for fixed header */  
+    html { scroll-padding-top: 90px; }  
+  </style>  
+</head>  
+<body>  
+  
+<!-- SUCCESS MODAL -->  
+<div class="modal" id="successModal" role="dialog" aria-modal="true">  
+  <div class="modal-card">  
+    <button class="modal-close" onclick="closeSuccessModal()" aria-label="Close">&times;</button>  
+    <i class="fas fa-check-circle" style="font-size: 3.5rem; color: #2e7d32; margin-bottom: 16px;"></i>  
+    <h3>Request Received</h3>  
+    <p style="margin-bottom:20px; font-weight:500;">Thank you for your interest in PAAN. A member of our investor relations team will contact you within 24 hours.</p>  
+    <p style="font-size:0.85rem; color:var(--text-muted);">You'll also receive a confirmation email shortly.</p>  
+  </div>  
+</div>  
+  
+<!-- GUIDE MODAL (Free PDF) -->  
+<div class="modal" id="guideModal" role="dialog" aria-modal="true">  
+  <div class="modal-card">  
+    <button class="modal-close" onclick="closeGuideModal()" aria-label="Close">&times;</button>  
+    <h3>Free Investor Guide</h3>  
+    <p style="margin-bottom:24px; font-weight:500;">Get our 2026 Global Real Estate Playbook – strategies for diaspora & foreign investors.</p>  
+    <form id="guideForm">  
+      <input type="email" name="email" placeholder="Your best email" required style="width:100%; padding:14px; border-radius:40px; border:1px solid #ddd; margin-bottom:20px; font-weight:500;">  
+      <button type="submit" class="btn-gold" style="width:100%; padding:14px !important;">Send Me The Guide</button>  
+    </form>  
+    <p style="font-size:0.7rem; margin-top:16px; color:var(--text-muted);">We'll also send occasional investment insights.</p>  
+  </div>  
+</div>  
+  
+<!-- HEADER -->  
+<header class="navbar">  
+  <div class="logo-area">  
+    <svg class="logo-svg" viewBox="0 0 80 80" fill="none" aria-label="PAAN Logo">  
+      <rect x="16" y="18" width="14" height="46" fill="#0A1A2F" rx="3" />  
+      <line x1="18" y1="30" x2="28" y2="30" stroke="#C6A43F" stroke-width="2.8" />  
+      <line x1="18" y1="38" x2="28" y2="38" stroke="#C6A43F" stroke-width="2.8" />  
+      <line x1="18" y1="46" x2="28" y2="46" stroke="#C6A43F" stroke-width="2.8" />  
+      <path d="M33 18 C33 18, 52 12, 56 28 C60 44, 48 58, 38 58 C28 58, 24 52, 24 52" stroke="#C6A43F" stroke-width="3.2" fill="none" />  
+      <circle cx="56" cy="28" r="2.5" fill="#C6A43F" />  
+    </svg>  
+    <div class="logo-text">  
+      <span class="logo-wordmark">PAAN</span>  
+      <span class="logo-tagline">Property Acquisition & Advancement Network</span>  
+    </div>  
+  </div>  
+  
+  <!-- Desktop Navigation -->  
+  <nav class="nav-links" aria-label="Main navigation">  
+    <a href="#home">Home</a>  
+    <a href="#listings">Listings</a>  
+    <a href="#insights">Insights</a>  
+    <a href="#contact">Network</a>  
+    <a href="#" class="btn-gold" onclick="scrollToQualify(); return false;"><i class="fas fa-lock" style="margin-right:6px;"></i>Access</a>  
+  </nav>  
+  
+  <!-- Mobile Hamburger -->  
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>  
+</header>  
+  
+<!-- Mobile Menu Overlay -->  
+<div class="mobile-menu" id="mobileMenu">  
+  <a href="#home">Home</a>  
+  <a href="#listings">Listings</a>  
+  <a href="#insights">Insights</a>  
+  <a href="#contact">Network</a>  
+  <a href="#" class="btn-gold" style="display:inline-block; text-align:center;" onclick="scrollToQualify(); closeMobileMenu(); return false;">Access</a>  
+</div>  
+  
+<main>  
+  <!-- HERO -->  
+  <section id="home" style="padding:0;">  
+    <div class="hero">  
+      <div class="container hero-content">  
+        <div class="hero-tagline">Global Real Estate Access for Serious Investors</div>  
+        <h1>Acquire.<br><span class="gold-accent">Advance.</span> Anchor.</h1>  
+        <p class="hero-sub">PAAN connects diaspora & international investors with verified, yield-generating opportunities across Africa, Europe, and the Middle East.</p>  
+        <a href="#" class="btn-gold" style="padding:14px 32px !important; font-size:1rem !important;" onclick="scrollToQualify(); return false;">Request Verified Investment Access →</a>  
+        <div class="activity-bar">  
+          <div class="activity-item"><span class="pulse"></span> 24 new investor inquiries this week</div>  
+          <div class="activity-item"><i class="fas fa-eye" style="color:var(--gold);"></i> Recently viewed: London BTR, Dubai Marina</div>  
+        </div>  
+      </div>  
+    </div>  
+  </section>  
+  
+  <!-- QUALIFICATION FORM (Primary Lead Gen) -->  
+  <section id="qualify" style="padding-top:40px;">  
+    <div class="container">  
+      <div class="qualify-card">  
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">  
+          <h3>Qualify for Investment Access</h3>  
+          <span style="background:var(--gold-light); padding:6px 14px; border-radius:30px; font-weight:700;">Secure form</span>  
+        </div>  
+        <form id="mainQualifyForm">  
+          <div class="form-grid">  
+            <div class="form-group"><label>Full name</label><input type="text" name="name" required></div>  
+            <div class="form-group"><label>Email</label><input type="email" name="email" required></div>  
+            <div class="form-group"><label>Country of residence</label><input type="text" name="country" placeholder="e.g. Nigeria, UK, UAE"></div>  
+            <div class="form-group"><label>Investment budget (USD)</label><select name="budget"><option>$100k - $250k</option><option>$250k - $500k</option><option>$500k - $1M</option><option>$1M+</option></select></div>  
+            <div class="form-group"><label>Experience level</label><select name="experience"><option>First-time investor</option><option>Some experience</option><option>Experienced / Institutional</option></select></div>  
+            <div class="form-group"><label>Preferred property type</label><select name="property_type"><option>Residential (multifamily)</option><option>Commercial / Office</option><option>Mixed-use</option><option>Land / Development</option></select></div>  
+          </div>  
+          <button type="submit" class="btn-gold" style="margin-top:28px; padding:14px 28px !important; width:100%;">Request Verified Investment Access →</button>  
+          <p style="font-size:0.75rem; margin-top:16px; color:var(--text-muted); font-weight:500;">Your information is secure. We'll respond within 24 hours.</p>  
+        </form>  
+      </div>  
+    </div>  
+  </section>  
+  
+  <!-- TRUST & AUTHORITY -->  
+  <section>  
+    <div class="container">  
+      <div class="section-tag">Trust & Verification</div>  
+      <h2 class="section-title">Why global investors choose PAAN</h2>  
+      <div class="trust-grid">  
+        <div class="trust-item-card"><div class="trust-icon"><i class="fas fa-file-signature"></i></div><h3>Verified deal sourcing</h3><p>Every opportunity is vetted by our local partners and legal teams before listing.</p></div>  
+        <div class="trust-item-card"><div class="trust-icon"><i class="fas fa-globe-africa"></i></div><h3>Cross-border support</h3><p>Currency exchange, escrow, and diaspora-specific guidance for seamless investment.</p></div>  
+        <div class="trust-item-card"><div class="trust-icon"><i class="fas fa-shield-alt"></i></div><h3>Secure transaction guidance</h3><p>We work with licensed professionals to ensure compliant, transparent closings.</p></div>  
+      </div>  
+  
+      <!-- Testimonial / Social Proof -->  
+      <div class="testimonial-bar">  
+        <div><i class="fas fa-star" style="color:var(--gold);"></i><i class="fas fa-star" style="color:var(--gold);"></i><i class="fas fa-star" style="color:var(--gold);"></i><i class="fas fa-star" style="color:var(--gold);"></i><i class="fas fa-star" style="color:var(--gold);"></i></div>  
+        <div class="testimonial-text">"PAAN's cross-border expertise made my first U.S. acquisition seamless. Their due diligence is unmatched."</div>  
+        <div class="testimonial-author">— Michael O., Lagos-based Investor</div>  
+      </div>  
+    </div>  
+  </section>  
+  
+  <!-- PROPERTY LISTINGS -->  
+  <section id="listings" style="background:var(--pearl);">  
+    <div class="container">  
+      <div class="section-tag">Curated Opportunities</div>  
+      <h2 class="section-title">Investment listings with full metrics</h2>  
+      <div class="listing-grid">  
+        <article class="listing-card">  
+          <div class="listing-img" style="background-image:url('https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>  
+          <div class="listing-details">  
+            <h3 class="listing-title">London BTR Portfolio</h3>  
+            <div class="metrics-row">  
+              <div class="metric"><span class="metric-label">Est. ROI</span><span class="metric-value">9.2% – 11.5%</span></div>  
+              <div class="metric"><span class="metric-label">Rental yield</span><span class="metric-value">5.8%</span></div>  
+              <div class="metric"><span class="metric-label">Entry</span><span class="metric-value">$250k+</span></div>  
+            </div>  
+            <div><span class="risk-badge"><i class="fas fa-shield"></i> Risk: Medium</span></div>  
+          </div>  
+        </article>  
+        <article class="listing-card">  
+          <div class="listing-img" style="background-image:url('https://images.pexels.com/photos/302769/pexels-photo-302769.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>  
+          <div class="listing-details">  
+            <h3 class="listing-title">Singapore Grade A Office</h3>  
+            <div class="metrics-row">  
+              <div class="metric"><span class="metric-label">Est. ROI</span><span class="metric-value">7.8% – 9.4%</span></div>  
+              <div class="metric"><span class="metric-label">Rental yield</span><span class="metric-value">4.9%</span></div>  
+              <div class="metric"><span class="metric-label">Entry</span><span class="metric-value">$500k+</span></div>  
+            </div>  
+            <div><span class="risk-badge"><i class="fas fa-shield"></i> Risk: Low</span></div>  
+          </div>  
+        </article>  
+        <article class="listing-card">  
+          <div class="listing-img" style="background-image:url('https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>  
+          <div class="listing-details">  
+            <h3 class="listing-title">New York FiDi Mixed-Use</h3>  
+            <div class="metrics-row">  
+              <div class="metric"><span class="metric-label">Est. ROI</span><span class="metric-value">8.5% – 10.2%</span></div>  
+              <div class="metric"><span class="metric-label">Rental yield</span><span class="metric-value">5.2%</span></div>  
+              <div class="metric"><span class="metric-label">Entry</span><span class="metric-value">$350k+</span></div>  
+            </div>  
+            <div><span class="risk-badge"><i class="fas fa-shield"></i> Risk: Medium</span></div>  
+          </div>  
+        </article>  
+        <article class="listing-card">  
+          <div class="listing-img" style="background-image:url('https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>  
+          <div class="listing-details">  
+            <h3 class="listing-title">Dubai Marina Residences</h3>  
+            <div class="metrics-row">  
+              <div class="metric"><span class="metric-label">Est. ROI</span><span class="metric-value">10.5% – 13%</span></div>  
+              <div class="metric"><span class="metric-label">Rental yield</span><span class="metric-value">7.2%</span></div>  
+              <div class="metric"><span class="metric-label">Entry</span><span class="metric-value">$180k+</span></div>  
+            </div>  
+            <div><span class="risk-badge"><i class="fas fa-shield"></i> Risk: Medium</span></div>  
+          </div>  
+        </article>  
+      </div>  
+      <div class="disclaimer">* Illustrative investment opportunities for demonstration purposes.</div>  
+      <div style="margin-top:32px; text-align:center;"><a href="#" class="btn-outline" onclick="scrollToQualify(); return false;">View full prospectus →</a></div>  
+    </div>  
+  </section>  
+  
+  <!-- MONETIZATION SERVICES -->  
+  <section>  
+    <div class="container">  
+      <div class="section-tag">PAAN Advantage</div>  
+      <h2 class="section-title">More ways to grow your portfolio</h2>  
+      <div class="monetize-grid">  
+        <div class="monetize-card">  
+          <i class="fas fa-calendar-check" style="color:var(--gold); font-size:2rem; margin-bottom:16px;"></i>  
+          <h3>Investor Consultation</h3>  
+          <p>Book a 1:1 session with our cross-border specialists.</p>  
+          <a href="#" class="btn-gold" style="margin-top:16px;" onclick="scrollToQualify(); return false;">Book now</a>  
+        </div>  
+        <div class="monetize-card">  
+          <i class="fas fa-handshake" style="color:var(--gold); font-size:2rem; margin-bottom:16px;"></i>  
+          <h3>Agent Partnership</h3>  
+          <p>List your off-market deals to our verified investor network.</p>  
+          <a href="#" class="btn-gold" style="margin-top:16px;" onclick="scrollToQualify(); return false;">Become a partner</a>  
+        </div>  
+        <div class="monetize-card">  
+          <i class="fas fa-home" style="color:var(--gold); font-size:2rem; margin-bottom:16px;"></i>  
+          <h3>Relocation & Mortgage</h3>  
+          <p>Preferred rates with vetted providers.</p>  
+          <a href="#" class="btn-gold" style="margin-top:16px;" onclick="scrollToQualify(); return false;">Explore services</a>  
+        </div>  
+      </div>  
+    </div>  
+  </section>  
+  
+  <!-- BLOG / INSIGHTS -->  
+  <section id="insights" style="background:var(--pearl);">  
+    <div class="container">  
+      <div class="section-tag">PAAN Journal</div>  
+      <h2 class="section-title">Investor intelligence & guides</h2>  
+      <div class="blog-grid">  
+        <article class="blog-card"><div class="blog-img" style="background-image:url('https://images.pexels.com/photos/3184298/pexels-photo-3184298.jpeg?auto=compress&cs=tinysrgb&w=800');"></div><div class="blog-content"><div class="journal-tag">Diaspora guide</div><h3>How to invest in U.S. real estate from Africa</h3><p>Tax treaties, financing, and remote management.</p><a href="#" style="color:var(--gold); font-weight:700;" onclick="scrollToQualify(); return false;">Read →</a></div></article>  
+        <article class="blog-card"><div class="blog-img" style="background-image:url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800');"></div><div class="blog-content"><div class="journal-tag">Market insight</div><h3>U.S. multifamily cap rates Q2 2026</h3><p>Where to find yield in a changing rate environment.</p><a href="#" style="color:var(--gold); font-weight:700;" onclick="scrollToQualify(); return false;">Read →</a></div></article>  
+        <article class="blog-card"><div class="blog-img" style="background-image:url('https://images.pexels.com/photos/3184357/pexels-photo-3184357.jpeg?auto=compress&cs=tinysrgb&w=800');"></div><div class="blog-content"><div class="journal-tag">Foreign investor</div><h3>Dubai vs London: 2026 rental yield comparison</h3><p>Data-backed analysis for diaspora portfolios.</p><a href="#" style="color:var(--gold); font-weight:700;" onclick="scrollToQualify(); return false;">Read →</a></div></article>  
+      </div>  
+      <div style="margin-top:40px; text-align:center;"><a href="#" class="btn-outline" onclick="openGuideModal(); return false;">Get free investment guide →</a></div>  
+    </div>  
+  </section>  
+  
+  <!-- CONTACT / NETWORK -->  
+  <section id="contact">  
+    <div class="container">  
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">  
+        <div>  
+          <div class="section-tag">Join the network</div>  
+          <h2>Capital meets concrete</h2>  
+          <p style="margin-bottom:24px; font-weight:500;">Our team works with diaspora and foreign investors to acquire and advance real assets globally.</p>  
+          <div style="display:flex; gap:16px; flex-wrap:wrap;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> Secure, compliant process <i class="fas fa-check-circle" style="color:var(--gold); margin-left:20px;"></i> Multi-currency escrow</div>  
+          <div style="margin-top:32px;"><a href="#" class="btn-gold" style="padding:14px 32px !important;" onclick="scrollToQualify(); return false;">Request Portfolio Access</a></div>  
+        </div>  
+        <div class="qualify-card">  
+          <h3>Quick qualification</h3>  
+          <form id="quickForm">  
+            <input type="text" name="name" placeholder="Full name" required style="width:100%; margin-bottom:16px; padding:14px; border-radius:40px; border:1px solid #ddd; font-weight:500;">  
+            <input type="email" name="email" placeholder="Email" required style="width:100%; margin-bottom:16px; padding:14px; border-radius:40px;">  
+            <select name="country" style="width:100%; margin-bottom:16px; padding:14px; border-radius:40px; font-weight:500;"><option>Country of residence</option><option>Nigeria</option><option>UK</option><option>UAE</option><option>USA</option></select>  
+            <button type="submit" class="btn-gold" style="width:100%;">Get started</button>  
+          </form>  
+        </div>  
+      </div>  
+    </div>  
+  </section>  
+</main>  
+  
+<!-- FOOTER -->  
+<footer class="footer">  
+  <div class="container">  
+    <div class="footer-grid">  
+      <div><span style="color:var(--gold); font-weight:800; font-size:1.8rem;">PAAN</span><p style="margin-top:12px; font-weight:500;">Property Acquisition and Advancement Network — global real estate access for serious investors.</p></div>  
+      <div><h4 style="color:white; font-weight:700;">Quick Links</h4><ul style="list-style:none; margin-top:12px;"><li><a href="#home">Home</a></li><li><a href="#listings">Listings</a></li><li><a href="#insights">Insights</a></li></ul></div>  
+      <div><h4 style="color:white; font-weight:700;">Compliance</h4><p style="margin-top:12px; opacity:0.8; font-weight:500;">PAAN is not a broker-dealer. All investments involve risk.</p></div>  
+    </div>  
+    <div style="border-top:1px solid rgba(255,255,255,0.1); margin-top:40px; padding-top:24px; display:flex; justify-content:space-between;">  
+      <span>© 2026 PAAN Global</span>  
+      <span><i class="fab fa-linkedin"></i> <i class="fab fa-x-twitter" style="margin-left:16px;"></i></span>  
+    </div>  
+  </div>  
+</footer>  
+  
+<script>  
+  (function() {  
+    "use strict";  
+  
+    // ======================== BUYER CONFIGURATION ========================  
+    // EDIT ONLY THIS SECTION – DO NOT MODIFY ANYTHING ELSE  
+    const PAAN_CONFIG = {  
+      // Choose provider: 'formsubmit' , 'webhook' , 'airtable'  
+      provider: 'formsubmit',  
+  
+      // For FormSubmit: just enter your email  
+      formsubmitEmail: 'ohjay13steve13@gmail.com',  
+  
+      // For Webhook: paste your endpoint URL (e.g., Zapier, Make, n8n)  
+      webhookUrl: 'https://hooks.zapier.com/hooks/catch/123456/abcdef/',  
+  
+      // For Airtable: fill in base ID, table name, and personal access token  
+      airtableBaseId: 'appXXXXXXXXXXXXXX',  
+      airtableTableName: 'Leads',  
+      airtableToken: 'keyXXXXXXXXXXXXXX'  
+    };  
+    // ======================== END CONFIGURATION ========================  
+  
+    // ----- MODAL ELEMENTS -----  
+    const successModal = document.getElementById('successModal');  
+    const guideModal = document.getElementById('guideModal');  
+    const mobileMenu = document.getElementById('mobileMenu');  
+    const menuToggle = document.getElementById('menuToggle');  
+  
+    // ----- MODAL CONTROLS (with sessionStorage) -----  
+    window.closeSuccessModal = function() { successModal.style.display = 'none'; };  
+    window.closeGuideModal = function() {   
+      guideModal.style.display = 'none';   
+      sessionStorage.setItem('guideModalShown', 'true');  
+    };  
+    window.openGuideModal = function() {   
+      guideModal.style.display = 'flex';   
+    };  
+  
+    const hasSeenGuide = sessionStorage.getItem('guideModalShown');  
+    if (!hasSeenGuide) {  
+      setTimeout(() => { guideModal.style.display = 'flex'; }, 2000);  
+    }  
+  
+    window.addEventListener('click', function(e) {  
+      if (e.target === successModal) successModal.style.display = 'none';  
+      if (e.target === guideModal) { guideModal.style.display = 'none'; sessionStorage.setItem('guideModalShown', 'true'); }  
+    });  
+  
+    // ----- MOBILE MENU TOGGLE -----  
+    window.toggleMobileMenu = function() {  
+      const isActive = mobileMenu.classList.toggle('active');  
+      menuToggle.setAttribute('aria-expanded', isActive);  
+    };  
+    window.closeMobileMenu = function() {  
+      mobileMenu.classList.remove('active');  
+      menuToggle.setAttribute('aria-expanded', 'false');  
+    };  
+  
+    menuToggle.addEventListener('click', toggleMobileMenu);  
+    mobileMenu.querySelectorAll('a').forEach(link => {  
+      link.addEventListener('click', () => setTimeout(closeMobileMenu, 100));  
+    });  
+    window.addEventListener('resize', function() {  
+      if (window.innerWidth > 800) closeMobileMenu();  
+    });  
+  
+    // ----- SMOOTH SCROLL & QUALIFY FOCUS -----  
+    window.scrollToQualify = function() {  
+      const qualifySection = document.getElementById('qualify');  
+      if (qualifySection) qualifySection.scrollIntoView({ behavior: 'smooth' });  
+      closeMobileMenu();  
+    };  
+  
+    document.querySelectorAll('a[href^="#"]:not([onclick])').forEach(anchor => {  
+      anchor.addEventListener('click', function(e) {  
+        const href = this.getAttribute('href');  
+        if (href === "#" || href === "") return;  
+        const target = document.querySelector(href);  
+        if (target) {  
+          e.preventDefault();  
+          target.scrollIntoView({ behavior: 'smooth' });  
+          closeMobileMenu();  
+        }  
+      });  
+    });  
+  
+    // ----- UNIVERSAL FORM HANDLER (reads PAAN_CONFIG) -----  
+    async function handleFormSubmit(formElement, event) {  
+      event.preventDefault();  
+      const formData = new FormData(formElement);  
+      formData.append('submittedAt', new Date().toISOString());  
+      formData.append('page', window.location.href);  
+  
+      const provider = PAAN_CONFIG.provider.toLowerCase();  
+      let endpoint, options;  
+  
+      try {  
+        switch (provider) {  
+          case 'formsubmit':  
+            endpoint = `https://formsubmit.co/${PAAN_CONFIG.formsubmitEmail}`;  
+            options = { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } };  
+            break;  
+          case 'webhook':  
+            endpoint = PAAN_CONFIG.webhookUrl;  
+            options = { method: 'POST', body: formData };  
+            break;  
+          case 'airtable':  
+            const jsonData = {};  
+            formData.forEach((value, key) => { jsonData[key] = value; });  
+            endpoint = `https://api.airtable.com/v0/${PAAN_CONFIG.airtableBaseId}/${PAAN_CONFIG.airtableTableName}`;  
+            options = {  
+              method: 'POST',  
+              headers: { 'Authorization': `Bearer ${PAAN_CONFIG.airtableToken}`, 'Content-Type': 'application/json' },  
+              body: JSON.stringify({ fields: jsonData })  
+            };  
+            break;  
+          default:  
+            throw new Error(`Unsupported provider: ${provider}`);  
+        }  
+  
+        const response = await fetch(endpoint, options);  
+        if (response.ok) {  
+          showSuccessModal();  
+          formElement.reset();  
+          closeModals();  
+        } else {  
+          if (provider !== 'formsubmit' && PAAN_CONFIG.formsubmitEmail) {  
+            console.warn('Primary provider failed, falling back to FormSubmit');  
+            await fallbackFormSubmit(formData);  
+          } else {  
+            throw new Error(`Server responded with ${response.status}`);  
+          }  
+        }  
+      } catch (error) {  
+        console.error('Form error:', error);  
+        if (provider !== 'formsubmit' && PAAN_CONFIG.formsubmitEmail) {  
+          try { await fallbackFormSubmit(formData); return; } catch (fbError) {}  
+        }  
+        alert('Unable to submit form. Please try again or contact support.');  
+      }  
+    }  
+  
+    async function fallbackFormSubmit(formData) {  
+      const fallbackEndpoint = `https://formsubmit.co/${PAAN_CONFIG.formsubmitEmail}`;  
+      const response = await fetch(fallbackEndpoint, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });  
+      if (response.ok) {  
+        showSuccessModal();  
+      } else {  
+        throw new Error('Fallback failed');  
+      }  
+    }  
+  
+    function showSuccessModal() {  
+      successModal.style.display = 'flex';  
+      guideModal.style.display = 'none';  
+      sessionStorage.setItem('guideModalShown', 'true');  
+    }  
+  
+    function closeModals() {  
+      guideModal.style.display = 'none';  
+    }  
+  
+    // Attach to all forms  
+    ['mainQualifyForm', 'quickForm', 'guideForm'].forEach(id => {  
+      const form = document.getElementById(id);  
+      if (form) form.addEventListener('submit', (e) => handleFormSubmit(form, e));  
+    });  
+  
+  })();  
+</script>  
+</body>  
+</html>  
